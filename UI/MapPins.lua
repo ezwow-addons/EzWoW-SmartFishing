@@ -101,6 +101,31 @@ function EzWoW_SmartFishingPinMixin:OnLoad()
     self.Label = self:CreateFontString(nil, "OVERLAY")
     self.Label:SetFont(StyleService.font, 11, "OUTLINE")
     self.Label:SetPoint("TOP", self, "BOTTOM", 0, -1)
+    -- The label ("55%", "+3") takes the mouse as part of the pin, in a box of its
+    -- own over the text; the space beside the round pin stays free for the map
+    -- (2026-12-03: the pin's box was widened to the label over its full height).
+    local pin = self
+    local hit = CreateFrame("Frame", nil, self)
+    hit:SetPoint("TOPLEFT", self.Label, "TOPLEFT", -2, 1)
+    hit:SetPoint("BOTTOMRIGHT", self.Label, "BOTTOMRIGHT", 2, -1)
+    -- the pin's own mouse script, else the pin method the map would call
+    local FALLBACK = { OnEnter = "OnMouseEnter", OnLeave = "OnMouseLeave", OnMouseUp = "OnMouseClickAction" }
+    local function pass(script)
+        return function(_, ...)
+            local fn = pin:GetScript(script)
+            if fn then return fn(pin, ...) end
+            local method = FALLBACK[script] and pin[FALLBACK[script]]
+            if type(method) == "function" then return method(pin, ...) end
+        end
+    end
+    for _, script in ipairs({ "OnEnter", "OnLeave", "OnMouseDown", "OnMouseUp" }) do
+        hit:SetScript(script, pass(script))
+    end
+    hit:EnableMouse(true)
+    -- (a right click goes on to the map under it, as on the pin)
+    if hit.SetPassThroughButtons and not InCombatLockdown() then pcall(hit.SetPassThroughButtons, hit, "RightButton") end
+    hit:Hide()
+    self.LabelHit = hit
 end
 
 function EzWoW_SmartFishingPinMixin:RingColor(highlight)
@@ -156,15 +181,9 @@ function EzWoW_SmartFishingPinMixin:OnAcquired(entry)
         end
     end
     
-    -- the label under the pin ("55%", "+3") takes the mouse too
-    if self.SetHitRectInsets then
-        if self.Label:IsShown() then
-            local extra = math.max(0, (self.Label:GetStringWidth() or 0) - SIZE[kind] * (ns.settings.pinScale or 1)) / 2
-            self:SetHitRectInsets(-extra, -extra, 0, -13)
-        else
-            self:SetHitRectInsets(0, 0, 0, 0)
-        end
-    end
+    -- the label under the pin ("55%", "+3") takes the mouse too (its own box, see OnLoad)
+    if self.SetHitRectInsets then self:SetHitRectInsets(0, 0, 0, 0) end
+    if self.LabelHit then self.LabelHit:SetShown(self.Label:IsShown()) end
     local inset = (kind == "pool") and 3 or 2
     self.Icon:ClearAllPoints()
     self.Icon:SetPoint("TOPLEFT", inset, -inset)

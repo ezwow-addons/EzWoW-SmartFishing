@@ -132,6 +132,7 @@ function ns.AttachSoundControls(hud)
     Style:Panel(panel)
     panel:SetSize(48, hud:GetHeight())
     panel:SetPoint("TOPLEFT", hud, "TOPRIGHT", 3, 0)
+    panel:EnableMouse(true)   -- a click on the drawn panel stays on it (not the world behind)
 
     local function smallButton(text, onClick)
         local b = CreateFrame("Button", nil, panel, "BackdropTemplate")
