@@ -17,6 +17,7 @@ local containerFrame
 function SupportLinkModal.createPrimaryWidget()
     local windowFrame = CreateFrame("Frame", "EzWoW_SmartFishingDonate", UIParent, "BackdropTemplate")
     StyleService:Panel(windowFrame)
+    if ns.Skin then ns.Skin.Window(windowFrame) end
     windowFrame:SetSize(340, 150)
     windowFrame:SetPoint("CENTER", 0, 120)
     ns.UIKit:ElevateModal(windowFrame, 260)
@@ -45,6 +46,7 @@ function SupportLinkModal.createPrimaryWidget()
 
     local editBox = CreateFrame("EditBox", nil, windowFrame, "BackdropTemplate")
     StyleService:Panel(editBox, { 0, 0, 0, 0.35 }, StyleService.accent)
+    if ns.Skin then ns.Skin.Input(editBox) end
     editBox:SetHeight(26)
     editBox:SetFrameLevel(windowFrame:GetFrameLevel() + 5)
     editBox:SetPoint("BOTTOMLEFT", 14, 14)

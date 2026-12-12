@@ -84,6 +84,7 @@ end
 function ZoneDropRateLegend.buildLegend(anchor)
     local windowFrame = CreateFrame("Frame", "EzWoW_SmartFishingMapLegend", WorldMapFrame, "BackdropTemplate")
     StyleService:Panel(windowFrame, StyleService.bg, StyleService.border)
+    if ns.Skin then ns.Skin.Window(windowFrame) end
     windowFrame:SetWidth(frameWidth)
     windowFrame:SetFrameLevel(anchor:GetFrameLevel() + 10)
     windowFrame:EnableMouse(true)
@@ -99,9 +100,11 @@ function ZoneDropRateLegend.buildLegend(anchor)
     headerLine:SetPoint("TOPRIGHT", headerBg, "BOTTOMRIGHT", 0, 0)
     headerLine:SetHeight(1)
     headerLine:SetColorTexture(unpack(StyleService.accent))
+    if ns.Skin then ns.Skin.Header(windowFrame, headerLine, headerBg) end
 
     windowFrame.closeBtn = CreateFrame("Button", nil, windowFrame, "BackdropTemplate")
     StyleService:Panel(windowFrame.closeBtn, StyleService.bg, StyleService.border)
+    if ns.Skin then ns.Skin.Button(windowFrame.closeBtn, "red") end
     windowFrame.closeBtn:SetSize(20, 20)
     windowFrame.closeBtn:SetPoint("TOPRIGHT", -5, -5)
     windowFrame.closeBtn.t = StyleService:Text(windowFrame.closeBtn, 12, StyleService.muted)
@@ -123,6 +126,7 @@ function ZoneDropRateLegend.buildLegend(anchor)
 
     windowFrame.cfgBtn = CreateFrame("Button", nil, windowFrame, "BackdropTemplate")
     StyleService:Panel(windowFrame.cfgBtn, StyleService.bg, StyleService.border)
+    if ns.Skin then ns.Skin.Button(windowFrame.cfgBtn) end
     windowFrame.cfgBtn:SetSize(40, 20)
     windowFrame.cfgBtn:SetPoint("RIGHT", windowFrame.closeBtn, "LEFT", -3, 0)
     windowFrame.cfgBtn.t = StyleService:Text(windowFrame.cfgBtn, 10, StyleService.text)
@@ -148,6 +152,7 @@ function ZoneDropRateLegend.buildLegend(anchor)
 
     windowFrame.pinsBtn = CreateFrame("Button", nil, windowFrame, "BackdropTemplate")
     StyleService:Panel(windowFrame.pinsBtn, StyleService.bg, StyleService.border)
+    if ns.Skin then ns.Skin.Button(windowFrame.pinsBtn) end
     windowFrame.pinsBtn:SetSize(56, 20)
     windowFrame.pinsBtn:SetPoint("RIGHT", windowFrame.cfgBtn, "LEFT", -3, 0)
     windowFrame.pinsBtn.t = StyleService:Text(windowFrame.pinsBtn, 10, StyleService.text)
@@ -176,6 +181,7 @@ function ZoneDropRateLegend.buildLegend(anchor)
 
     windowFrame.resetFilterBtn = CreateFrame("Button", nil, windowFrame, "BackdropTemplate")
     StyleService:Panel(windowFrame.resetFilterBtn, StyleService.bgSub, StyleService.border)
+    if ns.Skin then ns.Skin.Button(windowFrame.resetFilterBtn) end
     windowFrame.resetFilterBtn:SetSize(42, 20)
     windowFrame.resetFilterBtn:SetPoint("TOPRIGHT", -6, -35)
     windowFrame.resetFilterBtn.t = StyleService:Text(windowFrame.resetFilterBtn, 10, StyleService.text)

@@ -283,6 +283,7 @@ local BUILDERS = {
 function FishingJournalWindow.buildWindow()
     local windowFrameEntry = CreateFrame("Frame", "EzWoW_SmartFishingWindow", UIParent, "BackdropTemplate")
     StyleService:Panel(windowFrameEntry)
+    if ns.Skin then ns.Skin.Window(windowFrameEntry) end
     windowFrameEntry:SetSize(frameWidth, frameHeight)
     windowFrameEntry:SetPoint("CENTER")
     windowFrameEntry:SetFrameStrata("MEDIUM")
@@ -310,6 +311,7 @@ function FishingJournalWindow.buildWindow()
     local close = CreateFrame("Button", nil, windowFrameEntry)
     close:SetSize(22, 22)
     close:SetPoint("TOPRIGHT", -8, -8)
+    if ns.Skin then ns.Skin.Button(close, "red") end
     close.t = StyleService:Text(close, 16, StyleService.muted)
     close.t:SetPoint("CENTER")
     close.t:SetText("×")
@@ -378,6 +380,7 @@ function FishingJournalWindow.buildWindow()
             local onVal = b.key == key
             b.t:SetTextColor(unpack(onVal and StyleService.text or StyleService.muted))
             b.bar:SetShown(onVal)
+            if ns.Skin then ns.Skin.Select(b, onVal) end
         end
         for entryKey, page in pairs(self.pages) do page:SetShown(entryKey == key) end
         self:Refresh()

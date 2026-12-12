@@ -235,6 +235,7 @@ end
 function StyleService:Stat(parent, label)
     local windowFrame = CreateFrame("Frame", nil, parent, "BackdropTemplate")
     StyleService:Panel(windowFrame, { 1, 1, 1, 0.03 }, { 1, 1, 1, 0.06 })
+    if ns.Skin then ns.Skin.Card(windowFrame) end
     windowFrame.value = StyleService:Text(windowFrame, 16)
     windowFrame.value:SetPoint("TOPLEFT", 10, -8)
     windowFrame.label = StyleService:Text(windowFrame, 10, StyleService.muted)
@@ -246,6 +247,7 @@ end
 function StyleService:Button(parent, text, onClick)
     local buttonWidget = CreateFrame("Button", nil, parent, "BackdropTemplate")
     StyleService:Panel(buttonWidget, { 1, 1, 1, 0.03 }, StyleService.border)
+    if ns.Skin then ns.Skin.Button(buttonWidget) end
     buttonWidget:SetHeight(26)
     buttonWidget.t = StyleService:Text(buttonWidget, 12)
     buttonWidget.t:SetPoint("CENTER")

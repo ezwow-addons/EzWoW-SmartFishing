@@ -186,6 +186,7 @@ end
 function LogWindow.Build()
     local f = CreateFrame("Frame", "EzWoW_SmartFishingLogWindow", UIParent, "BackdropTemplate")
     StyleService:Panel(f)
+    if ns.Skin then ns.Skin.Window(f) end
     f:SetSize(W, H)
     local pos = ns.db and ns.db.logPos
     if type(pos) == "table" and pos[1] then

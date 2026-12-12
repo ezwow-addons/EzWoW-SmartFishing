@@ -12,7 +12,7 @@
 local ADDON_NAME, ns = ...
 local type, pairs, ipairs, tostring, pcall = type, pairs, ipairs, tostring, pcall
 
-local LIB_VERSION = 5
+local LIB_VERSION = 6
 local WINDOW_NAME = "EzWoWMiniGamesWindow"
 local previous = _G.EzWoW_MiniGames
 if type(previous) == "table" and (tonumber(previous.version) or 0) >= LIB_VERSION then return end
@@ -242,6 +242,7 @@ function MiniGames.Button(parent, w, h, text)
     b.label:SetWordWrap(false)
     function b:Paint()
         local st = S()
+        if ns.Skin then ns.Skin.Select(self, self.active) end
         if self.active then
             self:SetBackdropColor(0.10, 0.17, 0.26, 0.96)
             self:SetBackdropBorderColor(rgba(st.accent))
@@ -530,6 +531,7 @@ local function build()
     win:SetBackdrop(BACKDROP)
     win:SetBackdropColor(rgba(S().bgPrimary))
     win:SetBackdropBorderColor(rgba(S().border))
+    if ns.Skin then ns.Skin.Window(win) end
     if UISpecialFrames then tinsert(UISpecialFrames, WINDOW_NAME) end
 
     local top = CreateFrame("Frame", nil, win, "BackdropTemplate")
@@ -550,6 +552,7 @@ local function build()
     line:SetPoint("BOTTOMLEFT")
     line:SetPoint("BOTTOMRIGHT")
     line:SetHeight(2)
+    if ns.Skin then ns.Skin.Header(top, line) end
     local icon = top:CreateTexture(nil, "ARTWORK")
     icon:SetSize(28, 28)
     icon:SetPoint("LEFT", 14, 0)
@@ -605,6 +608,7 @@ local function build()
     areaHolder:SetBackdrop(BACKDROP)
     areaHolder:SetBackdropColor(0.047, 0.067, 0.086, 0.9)
     areaHolder:SetBackdropBorderColor(rgba(S().border))
+    if ns.Skin then ns.Skin.Card(areaHolder) end
     for _, key in ipairs(MiniGames.order) do
         local game = MiniGames.games[key]
         local area = CreateFrame("Frame", nil, areaHolder)

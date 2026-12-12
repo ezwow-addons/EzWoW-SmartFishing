@@ -116,6 +116,7 @@ function SettingsDialog.buildConfigWindow()
         ns.UIKit:ApplyBackdrop(windowFrame, 1, 1)
         windowFrame:SetBackdropColor(unpack(Theme.bg))
         windowFrame:SetBackdropBorderColor(unpack(Theme.border))
+        if ns.Skin then ns.Skin.Window(windowFrame) end
     end
     if UISpecialFrames then tinsert(UISpecialFrames, "EzWoW_SmartFishingConfig") end
 
@@ -137,6 +138,7 @@ function SettingsDialog.buildConfigWindow()
     accentLine:SetPoint("BOTTOMLEFT", top, "BOTTOMLEFT", 0, 0)
     accentLine:SetPoint("BOTTOMRIGHT", top, "BOTTOMRIGHT", 0, 0)
     accentLine:SetHeight(2)
+    if ns.Skin then ns.Skin.Header(top, accentLine) end
 
     local titleIcon = top:CreateTexture(nil, "ARTWORK")
     titleIcon:SetSize(28, 28)
@@ -163,6 +165,7 @@ function SettingsDialog.buildConfigWindow()
         ns.UIKit:ApplyBackdrop(close, 1, 1)
         close:SetBackdropColor(unpack(Theme.bgSub))
         close:SetBackdropBorderColor(unpack(Theme.border))
+        if ns.Skin then ns.Skin.Button(close, "red") end
     end
     local dismissTxt = close:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     dismissTxt:SetPoint("CENTER", 0, 0)
@@ -220,6 +223,7 @@ function SettingsDialog.buildConfigWindow()
         line:SetPoint("TOPLEFT", windowFrame, "TOPLEFT", 20, y - 18)
         line:SetPoint("TOPRIGHT", windowFrame, "TOPRIGHT", -20, y - 18)
         line:SetHeight(1)
+        if ns.Skin then ns.Skin.Section(resolvedValue) end
         allSections[#allSections + 1] = { fs = resolvedValue, labelSource = resolveTextOr }
         return resolvedValue
     end
@@ -230,6 +234,7 @@ function SettingsDialog.buildConfigWindow()
         buttonWidget:SetPoint("TOPLEFT", x, y)
         if buttonWidget.SetBackdrop then
             ns.UIKit:ApplyBackdrop(buttonWidget, 1, 1)
+            if ns.Skin then ns.Skin.Button(buttonWidget, isAccent and "green") end
         end
         local function applyNormalButtonLook()
             if not buttonWidget.SetBackdropColor then return end
@@ -274,6 +279,7 @@ function SettingsDialog.buildConfigWindow()
 
     local function createStyledCheckbox(x, y, w, rawKey, key)
         local themeColor = CreateFrame("CheckButton", nil, windowFrame, "UICheckButtonTemplate")
+        if ns.Skin then ns.Skin.Check(themeColor) end
         themeColor:SetSize(24, 24)
         themeColor:SetPoint("TOPLEFT", x, y)
         themeColor.key = key
@@ -577,6 +583,7 @@ function SettingsDialog.constructMainFrame()
         ns.UIKit:ApplyBackdrop(launchBtn, 1, 1)
         launchBtn:SetBackdropColor(Theme.accent[1] * 0.22, Theme.accent[2] * 0.22, Theme.accent[3] * 0.22, 0.96)
         launchBtn:SetBackdropBorderColor(unpack(Theme.accent))
+        if ns.Skin then ns.Skin.Button(launchBtn, "green") end
     end
     local launchLabel = launchBtn:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
     launchLabel:SetPoint("CENTER")

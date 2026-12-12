@@ -95,13 +95,14 @@ function PartyGuildSpotSync.parseFiniteNumber(v, minV, maxV)
     return v
 end
 
-local received = {} 
+local senderWindow
+local function newCounter() return { n = 0 } end
 function PartyGuildSpotSync.allow(sender, n)
-    local currentTime = GetTime()
-    local rowEntry = received[sender]
-    if not rowEntry or currentTime - rowEntry.t > 60 then rowEntry = { t = currentTime, n = 0 } received[sender] = rowEntry end
-    rowEntry.n = rowEntry.n + n
-    return rowEntry.n <= 2000
+    if not senderWindow then senderWindow = ns.Share.NewRecentCache(60, 2048, true) end
+    local row = senderWindow(sender, newCounter)
+    if not row then return false end
+    row.n = row.n + n
+    return row.n <= 2000
 end
 
 -- A catch is sent to the guild and to the group: a player in both gets the same

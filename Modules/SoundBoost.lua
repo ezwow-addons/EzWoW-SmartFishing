@@ -130,6 +130,7 @@ function ns.AttachSoundControls(hud)
     local Style = ns.Style
     panel = CreateFrame("Frame", nil, hud, "BackdropTemplate")
     Style:Panel(panel)
+    if ns.Skin then ns.Skin.Window(panel) end
     panel:SetSize(48, hud:GetHeight())
     panel:SetPoint("TOPLEFT", hud, "TOPRIGHT", 3, 0)
     panel:EnableMouse(true)   -- a click on the drawn panel stays on it (not the world behind)
@@ -137,6 +138,7 @@ function ns.AttachSoundControls(hud)
     local function smallButton(text, onClick)
         local b = CreateFrame("Button", nil, panel, "BackdropTemplate")
         Style:Panel(b, { 1, 1, 1, 0.04 }, Style.border)
+        if ns.Skin then ns.Skin.Button(b) end
         b:SetSize(40, 18)
         b.t = Style:Text(b, 11)
         b.t:SetPoint("CENTER")

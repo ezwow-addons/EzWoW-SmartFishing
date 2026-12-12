@@ -32,6 +32,7 @@
 ## AddonCompartmentFunc: EzWoW_SmartFishing_OnAddonCompartmentClick
 
 Libs\EzWoWGamePad\GamePad.lua
+Libs\EzWoWSkin\Skin.lua
 Libs\EzWoWShare\Share.lua
 Core\Locales.lua
 Core\UIKit.lua
