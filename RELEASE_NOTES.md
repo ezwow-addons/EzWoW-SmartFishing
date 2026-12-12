@@ -1,9 +1,7 @@
-# v2.0.37
+# v2.0.38
 
 ### 한국어
-
-- 공유 기록을 EzWoW 채널에서 주고받고, 대량 기록을 여러 프레임에 나눠 처리합니다.
+- 낚시 일지, 기록 창과 지도 범례의 디자인을 통일하고 설정 화면을 정리했습니다.
 
 ### English
-
-- Shared records now use the EzWoW channel, and large record batches are processed over multiple frames.
+- Updated the fishing journal, log window and map legend to match the settings panel.
